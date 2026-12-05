@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV online - Angelika Celińska</title>
+<meta name="description" content="Angelika Celińska – magister inżynier architekt z uprawnieniami do projektowania bez ograniczeń. Projekty indywidualne domów jednorodzinnych, budynków usługowych, gospodarczych i wielorodzinnych, adaptacje gotowych projektów, wsparcie pracowni architektonicznych.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, warm, professional – mostly text, images as support
+   IDEA   an architect's presentation sheet: warm paper, navy ink, figure captions, a scaled section drawing
+   PICTURE section drawing of the projects she worked on, to true height; buildings link to their descriptions
+   COLOUR warm paper #f3f0eb, ink #1d2433, navy #1f3a68 accent, lighter blue #3a6aa8 for hover
+   TYPE   League Spartan (headings, from her printed CV) + Lato (text, from her printed CV)
+   LAYOUT sticky anchor bar; hero text, figure full width; sections alternate text+figure; one long scroll */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0eb,#16181d);--paper:light-dark(#fbf9f5,#1e2128);--ink:light-dark(#1d2433,#e9e6df);--mute:light-dark(#5e6372,#a7a9b0);--rule:light-dark(#d9d3c8,#343843);--navy:light-dark(#1f3a68,#8fb0e0);--blue:light-dark(#3a6aa8,#b4cdf0);--tint:light-dark(#e8e4dc,#252a35);--hatch:light-dark(#c9c2b5,#3d4250)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Lato,sans-serif;margin:0;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.protect img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--rule)}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:24px;min-height:60px}
+.brand{font:700 17px/1 "League Spartan",sans-serif;text-decoration:none;white-space:nowrap;color:var(--navy)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:6px;color:var(--mute);transition:color .2s,background .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--navy);background:var(--tint);outline:none}
+.nav a.on{color:var(--navy);font-weight:700}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(42px,7vw,84px);font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.hero .role{font:500 clamp(19px,2.2vw,24px)/1.3 "League Spartan",sans-serif;color:var(--navy);margin:12px 0 0}
+.creds{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.creds li{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:15px}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,40px)}
+.lead h2{font-size:22px;color:var(--navy);margin-bottom:10px}
+.lead p{margin:0 0 10px;font-size:17.5px}
+.ticks{margin:0;padding:0;list-style:none}
+.ticks li{padding:8px 0 8px 26px;border-top:1px solid var(--rule);position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border:2px solid var(--navy);border-radius:2px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:6px;border:1.5px solid var(--navy);text-decoration:none;font-weight:700;font-size:16px;color:var(--navy);background:transparent;transition:background .2s,color .2s,transform .2s}
+.btn.solid{background:var(--navy);color:var(--bg)}
+.btn:hover,.btn:focus-visible{background:var(--blue);border-color:var(--blue);color:var(--bg);transform:translateY(-2px);outline:none}
+.btn span{transition:transform .2s}
+.btn:hover span{transform:translateX(3px)}
+
+/* figure */
+.plate{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.cap{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.cap>span:first-child{align-self:flex-start;font-size:15px}
+.cap .hint{font-size:13px}
+.cap b{color:var(--ink);font-weight:700}
+.scroll{overflow-x:auto}
+.fig{position:relative;height:clamp(340px,40vw,460px);min-width:700px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Lato,sans-serif}
+.bld rect.body{transition:fill .2s}
+.bld:hover rect.body,.bld:focus-visible rect.body{fill:var(--blue)}
+.bld{cursor:pointer;outline:none}
+
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,64px);margin-bottom:clamp(28px,4vw,44px);align-items:end}
+.head h2{font-size:clamp(32px,4.4vw,52px)}
+.head p{margin:0;color:var(--mute);font-size:18px;max-width:62ch}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.about h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:24px}
+.about p{margin:0 0 16px;font-size:18px}
+.facts{margin:0;border-top:2px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:700;text-align:right}
+
+.scope{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:clamp(20px,3vw,32px);margin-bottom:clamp(28px,4vw,44px)}
+.scope h3{font-size:22px;color:var(--navy);margin-bottom:12px}
+.scope p{margin:0;font-size:17.5px;max-width:80ch}
+
+.studio{padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--rule)}
+.studio:first-of-type{border-top:2px solid var(--ink)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(16px,3vw,48px)}
+.srow+.srow{margin-top:6px}
+.who h3{font-size:26px}
+.who p{margin:6px 0 0;color:var(--mute)}
+.who b{color:var(--navy)}
+.viz{margin:16px 0;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);transition:transform .25s,box-shadow .25s,border-color .25s}
+.viz img{width:100%;height:auto;transition:transform .5s}
+.viz:hover{transform:translateY(-3px);border-color:var(--navy);box-shadow:0 14px 28px -20px var(--navy)}
+.viz:hover img{transform:scale(1.03)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 18px;margin:0 -18px;border-radius:6px;transition:background .2s;align-self:center}
+.proj:hover,.proj.lit{background:var(--tint)}
+.plist .proj+.proj{border-top:1px dashed var(--rule)}
+.srow+.srow .proj{border-top:1px dashed var(--rule)}
+.proj h4{margin:0;font:700 19px/1.3 Lato,sans-serif}
+.proj .off{margin:4px 0 0;color:var(--mute);font-size:16px}
+.proj .h{font:700 22px/1 "League Spartan",sans-serif;color:var(--navy);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;grid-column:1/-1}
+.tags span{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:2px 9px;font-size:14px;white-space:nowrap}
+.comp{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:16px}
+.credit{font-size:14px;color:var(--mute);margin:14px 0 0}
+.draw{margin-top:clamp(24px,3vw,36px)}
+.draw h4{margin:0 0 14px;font:700 18px/1.3 Lato,sans-serif;color:var(--navy)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.sheet{margin:0;background:#fff;border:1px solid var(--rule);border-radius:6px;padding:10px;display:grid;place-items:center;aspect-ratio:3/2;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sheet img{width:100%;height:100%;object-fit:contain}
+.sheet:hover{transform:translateY(-3px);border-color:var(--navy);box-shadow:0 14px 28px -20px var(--navy)}
+
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:clamp(20px,3vw,32px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:0 10px 24px -18px var(--navy)}
+.card h3{font-size:26px;color:var(--navy)}
+.card .who2{margin:6px 0 18px;color:var(--mute)}
+
+.mas{display:grid;gap:clamp(14px,1.8vw,20px)}
+.mcol{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,20px)}
+.tile{margin:0;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper);transition:transform .25s,box-shadow .25s,border-color .25s}
+.tile img{width:100%;height:auto;transition:transform .5s}
+.tile:hover{transform:translateY(-4px);border-color:var(--navy);box-shadow:0 14px 28px -20px var(--navy)}
+.tile:hover img{transform:scale(1.03)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.two h3{font-size:22px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.edu{padding:14px 0;border-bottom:1px solid var(--rule)}
+.edu b{display:block;font-size:18px}
+.edu span{color:var(--mute);font-size:16px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.sw li{background:var(--navy);color:var(--bg);border-radius:4px;padding:5px 12px;font-size:15px;font-weight:700}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.traits li{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:5px 14px;font-size:15px}
+.award{margin-top:22px;background:var(--paper);border-left:4px solid var(--navy);padding:16px 18px;border-radius:0 6px 6px 0}
+.award b{font:700 20px/1.2 "League Spartan",sans-serif;color:var(--navy)}
+.award p{margin:6px 0 0;font-size:16px}
+.sub{font:700 16px/1.3 Lato,sans-serif;color:var(--mute);margin:0 0 10px}
+.trn{margin:0;padding-left:20px;font-size:15.5px;color:var(--mute)}
+.trn li{margin:4px 0}
+
+.contact{background:var(--navy);color:var(--bg);border:0}
+.contact .head p{color:color-mix(in srgb,var(--bg) 78%,var(--navy))}
+.contact h2{color:var(--bg)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.cbox{border:1px solid color-mix(in srgb,var(--bg) 35%,var(--navy));border-radius:8px;padding:20px 22px;text-decoration:none;transition:background .2s,transform .2s}
+a.cbox:hover,a.cbox:focus-visible{background:color-mix(in srgb,var(--bg) 12%,var(--navy));transform:translateY(-3px);outline:none}
+.cbox small{display:block;font-size:14px;opacity:.75}
+.cbox b{font:600 22px/1.3 "League Spartan",sans-serif;overflow-wrap:anywhere}
+footer{padding:28px 0 36px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--navy);text-decoration:none;font-weight:700}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:860px){.lead,.head,.about,.srow,.two,.svc{grid-template-columns:minmax(0,1fr)}.brand{display:none}.nav{margin-left:0}.srow .side:empty{display:none}.viz{margin:8px 0 0}}
+@media(max-width:560px){body{font-size:16.5px}.proj{grid-template-columns:minmax(0,1fr)}.facts div{flex-direction:column;gap:2px}.facts dd{text-align:left}.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="protect">
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Angelika Celińska</a>
+    <nav class="nav" aria-label="Sekcje strony">
+      <a href="#o-mnie">O mnie</a>
+      <a href="#doswiadczenie">Doświadczenie</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#prace">Prace</a>
+      <a href="#wyksztalcenie">Wykształcenie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <h1>Angelika Celińska</h1>
+  <p class="role">magister inżynier architekt</p>
+  <ul class="creds">
+    <li>Uprawnienia budowlane w specjalności architektonicznej bez ograniczeń</li>
+    <li>Członek Izby Architektów RP</li>
+    <li>Revit | AutoCAD | 3ds Max | V-Ray | Adobe Creative Cloud (Photoshop, InDesign, Illustrator)</li>
+  </ul>
+
+  <div class="lead">
+    <div>
+      <h2>Oferuję</h2>
+      <ul class="ticks">
+        <li>projekty indywidualne domów jednorodzinnych, budynków usługowych, gospodarczych i wielorodzinnych,</li>
+        <li>adaptację gotowych projektów,</li>
+        <li>wsparcie pracowni architektonicznych jako freelancer.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="#kontakt">Napisz do mnie <span>→</span></a>
+        <a class="btn" href="#uslugi">Zakres usług <span>→</span></a>
+      </div>
+    </div>
+    <div>
+      <p>Pracowałam w renomowanych warszawskich pracowniach przy inwestycjach o dużej skali i złożoności. Wśród nich były:</p>
+      <ul class="ticks">
+        <li>zespoły wielofunkcyjne, także wysokościowe, łączące handel, usługi, biura, kulturę i hotel, z garażami podziemnymi,</li>
+        <li>hotel międzynarodowej sieci z częścią handlowo-usługową,</li>
+        <li>budynki mieszkalne wielorodzinne z usługami w Warszawie,</li>
+        <li>koncepcje konkursowe, m.in. dla metra, kładki przez Wisłę i osiedla mieszkaniowego.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="plate">
+    <div class="cap"><span><b>Rys. 1</b> Przykładowe projekty, przy których pracowałam, w jednej skali</span><span class="hint">wysokość nad terenem i kondygnacje podziemne · kliknij budynek, aby przejść do opisu</span></div>
+    <div class="scroll"><div class="fig"><svg id="sky" role="img" aria-label="Zestawienie wysokości projektów: The Warsaw Hub 130 m, HI Piotrkowska 79 m, Hampton by Hilton Łódź 35 m, Central House 33 m, budynek przy ulicach Rozbrat i Szara 33 m"></svg></div></div>
+  </div>
+</section>
+
+<section class="band" id="o-mnie">
+  <div class="wrap about">
+    <div>
+      <h2>O mnie</h2>
+      <p>Jestem architektem z uprawnieniami budowlanymi w specjalności architektonicznej do projektowania bez ograniczeń i członkiem Izby Architektów RP. Pracowałam w dużych zespołach projektowych warszawskich pracowni: PRC Architekci, GerPlan, AMC Andrzej M. Chołdzyński i PiG Architekci.</p>
+      <p>Brałam udział w projektach różnej skali: od 130-metrowego zespołu biurowego The Warsaw Hub, przez hotel i budynki usługowe, handlowe oraz mieszkalne wielorodzinne, po kamienicę wpisaną do gminnej ewidencji zabytków. Moje doświadczenie obejmuje również indywidualne projekty domów jednorodzinnych i budynków gospodarczych.</p>
+      <p>Wykształcenie architektoniczne łączę z plastycznym: przed studiami ukończyłam liceum plastyczne ze specjalizacją w projektowaniu mebli. Dzięki temu zwracam uwagę zarówno na funkcję, jak i na detal.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Uprawnienia</dt><dd>projektowe bez ograniczeń</dd></div>
+      <div><dt>Samorząd zawodowy</dt><dd>Izba Architektów RP</dd></div>
+      <div><dt>Największy projekt</dt><dd>ok. 113 000 m², 130 m</dd></div>
+      <div><dt>Pracownie</dt><dd>4 warszawskie biura</dd></div>
+      <div><dt>Narzędzia</dt><dd>BIM (Revit), CAD, 3D</dd></div>
+      <div><dt>Wykształcenie</dt><dd>Politechnika Warszawska</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="doswiadczenie">
+  <div class="wrap">
+    <div class="head"><h2>Doświadczenie</h2><p>Projekty, przy których pracowałam w warszawskich pracowniach. Liczby dotyczą całych inwestycji.</p></div>
+    <div class="scope">
+      <h3>Zakres prac</h3>
+      <p>W pracowniach opracowywałam dokumentację architektoniczno-budowlaną na kolejnych etapach: od projektu koncepcyjnego, przez architektoniczno-budowlany i przetargowy, po techniczny i wykonawczy. Pracowałam w BIM (modelowanie parametryczne 3D i dokumentacja w Revit) oraz w AutoCAD. Uczestniczyłam w koordynacji międzybranżowej i analizach przedprojektowych (w tym w analizie dokumentacji planistycznej), opracowywałam też opisy projektów i zestawienia. Brałam też udział w koncepcjach i pracach konkursowych oraz przygotowywałam wizualizacje i grafikę prezentacyjną.</p>
+    </div>
+    <div id="exp"></div>
+  </div>
+</section>
+
+<section class="band" id="uslugi">
+  <div class="wrap">
+    <div class="head"><h2>Zakres usług</h2><p>Pracuję z dwiema grupami: z inwestorami, którzy potrzebują architekta z uprawnieniami, i z pracowniami, które szukają wsparcia przy projekcie.</p></div>
+    <div class="svc">
+      <article class="card">
+        <h3>Dla inwestorów</h3>
+        <p class="who2">osoby prywatne i firmy planujące budowę</p>
+        <ul class="ticks">
+          <li>Analiza działki i możliwości zabudowy przed projektem</li>
+          <li>Projekt indywidualny domu jednorodzinnego</li>
+          <li>Projekt indywidualny budynku usługowego</li>
+          <li>Projekt indywidualny budynku gospodarczego</li>
+          <li>Projekt indywidualny budynku mieszkalnego wielorodzinnego</li>
+          <li>Projekt indywidualny wnętrz</li>
+          <li>Projekt do pozwolenia na budowę lub zgłoszenia</li>
+          <li>Adaptacja gotowego projektu</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Dla pracowni</h3>
+        <p class="who2">współpraca zdalna przy projektach</p>
+        <ul class="ticks">
+          <li>Dokumentacja architektoniczno-budowlana</li>
+          <li>Modelowanie parametryczne 3D i dokumentacja BIM w Revit</li>
+          <li>Rysunki 2D w AutoCAD</li>
+          <li>Koordynacja międzybranżowa</li>
+          <li>Opracowanie opisów projektów i zestawień</li>
+          <li>Analizy przedprojektowe, w tym analiza dokumentacji planistycznej</li>
+          <li>Wizualizacje 3D</li>
+          <li>Prace konkursowe i koncepcyjne</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prace">
+  <div class="wrap">
+    <div class="head"><h2>Wybrane prace</h2><p>Moje prace autorskie: koncepcje, analizy, detale, modele i projekty mebli.</p></div>
+    <div class="mas" id="mas"></div>
+  </div>
+</section>
+
+<section class="band" id="wyksztalcenie">
+  <div class="wrap two">
+    <div>
+      <h3>Wykształcenie</h3>
+      <div class="edu"><b>Politechnika Warszawska</b><span>magister inżynier architekt, specjalność: architektura idei. Dyplom: „Przestrzeń wyciszenia w mieście – działania projektowe na obszarze Dworca Warszawa Śródmieście”</span></div>
+      <div class="edu"><b>Politechnika Lubelska</b><span>inżynier architekt. Dyplom: „Integracyjne, ekologiczne osiedle mieszkaniowe”</span></div>
+      <div class="edu"><b>Liceum Plastyczne im. J. Chełmońskiego w Nałęczowie</b><span>plastyk – projektant form użytkowych, specjalizacja: meblarstwo</span></div>
+      <div class="award"><b>3. miejsce</b><p>Ogólnopolski „Konkurs dla Młodych Architektów” czasopisma BUILDER za projekt koncepcyjny Ośrodka Sportu i Rekreacji nad Zalewem Zemborzyckim w Lublinie</p></div>
+    </div>
+    <div>
+      <h3>Umiejętności i cechy</h3>
+      <p class="sub">Programy</p>
+      <ul class="sw"><li>Revit</li><li>AutoCAD</li><li>3ds Max</li><li>V-Ray</li><li>Adobe Creative Cloud (Photoshop, InDesign, Illustrator)</li></ul>
+      <p class="sub">Cechy</p>
+      <ul class="traits"><li>szczegółowość</li><li>wnikliwość</li><li>sumienność</li><li>dobra organizacja pracy</li><li>ambitność</li><li>zaangażowanie</li><li>chęć rozwoju</li><li>kreatywność</li></ul>
+      <p style="margin:22px 0 0;font-size:16px;color:var(--mute)"><b style="color:var(--ink)">Certyfikat Autodesk:</b> „Projektowanie w Revit oraz grafika komputerowa 3ds Max, V-Ray”, Autoryzowane Centrum Szkoleniowe AEC DESIGN</p>
+      <p class="sub" style="margin-top:18px">Liczne szkolenia Izby Architektów RP, m.in.:</p>
+      <ul class="trn"><li>„Architekt a prawo”</li><li>„Reforma planowania przestrzennego po 2 latach obowiązywania nowelizacji”</li><li>„Wymagania formalno-prawne dot. schronów i miejsc ukrycia”</li><li>„Miejsce doraźnego schronienia na przykładzie garażu podziemnego występującego w budynku mieszkalnym wielorodzinnym – studium przypadku”</li><li>„Akustyka pomieszczeń – w świetle obowiązujących norm”</li><li>„Co z oczu to z serca? – Zasady wykonywania hydroizolacji ścian zewnętrznych budynków zagłębionych w gruncie”</li><li>„Algorytm Kalkulacji Architekta”</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <div class="head"><h2>Porozmawiajmy o Twoim projekcie</h2><p>Napisz do mnie: opowiedz krótko o inwestycji albo o zakresie wsparcia, którego potrzebuje Twoja pracownia.</p></div>
+    <div class="cgrid">
+      <a class="cbox" href="mailto:arch.angelikacelinska@gmail.com"><small>E-mail</small><b style="font-size:clamp(16px,1.6vw,19px)">arch.angelikacelinska@gmail.com</b></a>
+      <div class="cbox"><small>Obszar działania</small><b>Warszawa, Lublin i okolice</b><small style="margin-top:4px">współpraca z pracowniami zdalnie, w całej Polsce</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© Angelika Celińska · architekt</span><a href="#top">Do góry ↑</a></div>
+</footer>
+
+<script>
+{
+const EXP=[
+  {s:"PRC Architekci",r:"Architekt-Projektant",p:[
+    {id:"hip",n:"HI Piotrkowska",o:"Zespół budynków biurowych z funkcjami handlowo-usługowymi oraz garażem podziemnym przy ul. Piotrkowskiej 155 w Łodzi",t:["ok. 34 000 m²","21 kondygnacji nadziemnych","2 podziemne","inwestor: Bacoli Properties"],h:"79 m",img:"img/prc-wiz-hip.jpg"},
+    {id:"ham",n:"Hampton by Hilton Łódź City Centre",o:"Zespół budynków z funkcjami handlowo-usługowymi i hotelem oraz garażem podziemnym przy ul. Piotrkowskiej 155 w Łodzi",t:["ok. 8 400 m²","9 kondygnacji nadziemnych","1 podziemna","inwestor: Bacoli Properties"],h:"35 m",img:"img/prc-wiz-ham.jpg"},
+    {id:"cen",n:"Central House",o:"Budynek mieszkalny wielorodzinny z częścią usługową przy ul. Domaniewskiej w Warszawie",t:["ok. 54 350 m²","10 kondygnacji nadziemnych","2 podziemne","inwestor: OKAM Inwestycje"],h:"33 m",img:"img/prc-wiz-cen.jpg"},
+    {id:"nor",n:"Fabryka Norblina – budynek na rogu ulic Prostej i Stanisława Wernera",o:"Budynek z zespołu budynków wielofunkcyjnych handlowo-usługowych, kultury oraz biurowych przy ul. Żelaznej w Warszawie",t:["ok. 1 200 m²","3 kondygnacje nadziemne","inwestor: Capital Park"],h:"14,5 m",img:"img/prc-wiz-nor.jpg"}],
+   credit:"Wizualizacje dzięki uprzejmości PRC Architekci",
+   draw:{title:"Przykładowe opracowania wykonane w ramach pracy w PRC Architekci",imgs:["img/prc-1.jpg","img/prc-2.jpg","img/prc-3.jpg","img/prc-4.jpg"]}},
+  {s:"GerPlan",r:"Architekt",p:[
+    {id:"ger",n:"Obiekt infrastruktury państwowej",o:"Szczegóły projektu objęte są poufnością.",t:[],h:""}]},
+  {s:"AMC Andrzej M. Chołdzyński",r:"Asystent architekta",p:[
+    {id:"hub",n:"The Warsaw Hub",o:"Zespół trzech budynków biurowych z funkcjami handlowo-usługowymi i hotelu oraz garażem podziemnym, połączony przejściem podziemnym ze stacją metra „Rondo Daszyńskiego”, z towarzyszącą infrastrukturą techniczną, przy ul. Siennej i Towarowej w m.st. Warszawie, dzielnica Wola",t:["ok. 113 000 m²","32 kondygnacje nadziemne","6 podziemnych","inwestor: Ghelamco GP5 Sp. z o.o. Capital S.K.A."],h:"130 m"},
+    {id:"konk",n:"Koncepcje konkursowe",o:"",c:["Odcinek zachodni II linii metra wraz ze stacją techniczno-postojową (STP) Mory w Warszawie","Dom modelowy dla programu Mieszkanie Plus","Most pieszo-rowerowy łączący brzegi Wisły na wysokości ulic Karowej i Okrzei w Warszawie","Modelowe osiedle mieszkaniowe Nowe Jeziorki w Warszawie"],t:[],h:""}]},
+  {s:"PiG Architekci",r:"Asystent architekta",p:[
+    {id:"roz",n:"Budynek mieszkalny wielorodzinny z częścią usługową, garażem podziemnym i infrastrukturą techniczną przy ulicach Rozbrat oraz Szara w dzielnicy Śródmieście m.st. Warszawy",o:"",t:["ok. 18 500 m²","10 kondygnacji nadziemnych","3 podziemne"],h:"33 m"},
+    {id:"str1",n:"Budynek wielorodzinny z usługą w parterze wraz z infrastrukturą i miejscem postojowym przy ul. Strzeleckiej 14 w Warszawie",o:"",t:["ok. 1 000 m²","5 kondygnacji nadziemnych"],h:""},
+    {id:"str2",n:"Budynek wielorodzinny przy ul. Strzeleckiej 14 w Warszawie wpisany do gminnej ewidencji zabytków",o:"",t:["ok. 1 000 m²","4 kondygnacje nadziemne","1 podziemna"],h:""}]}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const projHTML=p=>`<div class="proj" id="p-${p.id}"><div><h4>${esc(p.n)}</h4>${p.o?`<p class="off">${esc(p.o)}</p>`:""}${p.c?`<ul class="comp">${p.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:""}</div>${p.h?`<div class="h">${esc(p.h)}</div>`:""}${p.t.length?`<div class="tags">${p.t.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}</div>`;
+const who=x=>`<div class="who"><h3>${esc(x.s)}</h3><p>stanowisko: <b>${esc(x.r)}</b></p></div>`;
+document.getElementById("exp").innerHTML=EXP.map(x=>{
+  const withImg=x.p.some(p=>p.img);
+  let h=`<article class="studio">`;
+  if(withImg){
+    h+=`<div class="srow"><div class="side">${who(x)}</div><div></div></div>`;
+    h+=x.p.map(p=>`<div class="srow"><div class="side">${p.img?`<figure class="viz"><img src="${esc(p.img)}" alt="${esc(p.n)} – wizualizacja" loading="lazy" draggable="false"></figure>`:""}</div>${projHTML(p)}</div>`).join("");
+    if(x.credit)h+=`<p class="credit">${esc(x.credit)}</p>`;
+  }else{
+    h+=`<div class="srow"><div class="side">${who(x)}</div><div class="plist">${x.p.map(projHTML).join("")}</div></div>`;
+  }
+  if(x.draw)h+=`<div class="draw"><h4>${esc(x.draw.title)}</h4><div class="dgrid">${x.draw.imgs.map(s=>`<figure class="sheet"><img src="${esc(s)}" alt="Fragment rysunku technicznego, PRC Architekci" loading="lazy" draggable="false"></figure>`).join("")}</div></div>`;
+  return h+`</article>`;
+}).join("");
+
+/* Wybrane prace – układ murowany */
+const W=[null,"img/own-1.jpg","img/own-2.jpg","img/own-3.jpg","img/own-4.jpg","img/own-5.jpg","img/own-6.jpg","img/own-7.jpg","img/own-8.jpg","img/own-9.jpg","img/own-10.jpg","img/own-11.jpg","img/own-12.jpg","img/own-13.jpg"];
+const DIM=[null,[1400,559],[1400,608],[1400,1066],[1400,990],[737,1500],[1400,427],[1400,503],[1400,1116],[1400,418],[1312,1500],[1400,760],[1300,950],[1019,709]];
+const LAY={3:[[4,5,6],[1,2,3,10,9],[11,7,13,12,8]],2:[[1,2,3,5,6,13],[4,7,8,9,10,11,12]],1:[[1,2,3,4,5,6,7,8,9,10,11,12,13]]};
+const mas=document.getElementById("mas");
+let cur=0;
+const renderMas=()=>{
+  const n=innerWidth>900?3:innerWidth>600?2:1;if(n===cur)return;cur=n;
+  mas.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  mas.innerHTML=LAY[n].map(col=>`<div class="mcol">${col.map(i=>`<figure class="tile"><img src="${W[i]}" width="${DIM[i][0]}" height="${DIM[i][1]}" alt="Praca autorska ${i}" loading="lazy" draggable="false"></figure>`).join("")}</div>`).join("");
+};
+renderMas();addEventListener("resize",renderMas);
+
+/* ochrona grafik: bez menu kontekstowego i przeciągania */
+document.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.closest("img"))e.preventDefault()});
+
+/* Fig. 1 – przekrój w jednej skali */
+const B=[
+  {id:"hub",n:"The Warsaw Hub",h:130,a:32,u:6,w:1.25},
+  {id:"hip",n:"HI Piotrkowska",h:79,a:21,u:2,w:1},
+  {id:"ham",n:"Hampton by Hilton",h:35,a:9,u:1,w:1.1},
+  {id:"cen",n:"Central House",h:33,a:10,u:2,w:1.5},
+  {id:"roz",n:"Rozbrat / Szara",h:33,a:10,u:3,w:1.05}
+];
+const s=document.getElementById("sky");
+const draw=()=>{
+  const Wd=s.clientWidth,H=s.clientHeight;if(!Wd||!H)return;
+  const top=48,bot=30,fl=3.4,scale=(H-top-bot)/(130+6*fl),g=top+130*scale;
+  const padL=52,padR=16,gap=Math.max(18,Wd*.035),tw=B.reduce((a,b)=>a+b.w,0);
+  const unit=(Wd-padL-padR-gap*(B.length-1))/tw;
+  let o=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--hatch)" stroke-width="1.2"/></pattern></defs>`;
+  for(let m=25;m<=125;m+=25){const y=g-m*scale;o+=`<line x1="${padL-6}" x2="${Wd}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-dasharray="2 5"/><text x="0" y="${y+4}" fill="var(--mute)" font-size="13">${m} m</text>`}
+  o+=`<rect x="0" y="${g}" width="${Wd}" height="${H-g}" fill="url(#hat)"/>`;
+  let x=padL;
+  B.forEach(b=>{
+    const w=b.w*unit,ht=b.h*scale,y=g-ht,fh=ht/b.a,ud=b.u*fl*scale;
+    o+=`<g class="bld" tabindex="0" role="link" data-id="${b.id}" aria-label="${esc(b.n)}, ${String(b.h).replace(".",",")} m">`;
+    if(ud){o+=`<rect x="${x}" y="${g}" width="${w}" height="${ud}" fill="var(--paper)" stroke="var(--navy)" stroke-dasharray="4 3"/>`;for(let k=1;k<b.u;k++)o+=`<line x1="${x}" x2="${x+w}" y1="${g+k*fl*scale}" y2="${g+k*fl*scale}" stroke="var(--navy)" stroke-opacity=".3"/>`}
+    o+=`<rect class="body" x="${x}" y="${y}" width="${w}" height="${ht}" fill="var(--navy)"/>`;
+    o+=`<rect x="${x}" y="${y}" width="${w*.2}" height="${ht}" fill="var(--paper)" opacity=".1" pointer-events="none"/>`;
+    for(let k=1;k<b.a;k++)o+=`<line x1="${x}" x2="${x+w}" y1="${y+k*fh}" y2="${y+k*fh}" stroke="var(--paper)" stroke-opacity=".28" pointer-events="none"/>`;
+    o+=`<text x="${x+w/2}" y="${y-25}" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="700">${esc(b.n)}</text>`;
+    o+=`<text x="${x+w/2}" y="${y-8}" text-anchor="middle" fill="var(--blue)" font-size="14" font-weight="700">${String(b.h).replace(".",",")} m</text>`;
+    o+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="var(--mute)" font-size="13">${b.a}${b.u?" + "+b.u:""} kond.</text></g>`;
+    x+=w+gap;
+  });
+  o+=`<line x1="0" x2="${Wd}" y1="${g}" y2="${g}" stroke="var(--ink)" stroke-width="2"/>`;
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const go=id=>{const el=document.getElementById("p-"+id);if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),1800)};
+s.addEventListener("click",e=>{const g=e.target.closest(".bld");if(g)go(g.dataset.id)});
+s.addEventListener("keydown",e=>{const g=e.target.closest(".bld");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g.dataset.id)}});
+
+/* aktywny odnośnik w pasku */
+const links=[...document.querySelectorAll(".nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))})},{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
+}
+</script>
+</body>
+</html>
